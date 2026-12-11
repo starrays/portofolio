@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <pattern id="gridDark" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#5BC0BE" stroke-opacity="0.14" stroke-width="1"/>
+    </pattern>
+    <pattern id="gridLight" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FF9B00" stroke-opacity="0.22" stroke-width="1"/>
+    </pattern>
+    <clipPath id="leftHalf">
+      <rect x="0" y="0" width="415" height="500"/>
+    </clipPath>
+    <clipPath id="rightHalf">
+      <rect x="415" y="0" width="385" height="500"/>
+    </clipPath>
+  </defs>
+
+  <!-- Left Half: Dark Mode (#0B132B / #1C2541 / #3A506B / #5BC0BE) -->
+  <g clip-path="url(#leftHalf)">
+    <rect width="800" height="500" fill="#0B132B"/>
+    <rect width="800" height="500" fill="url(#gridDark)"/>
+    <rect x="40" y="28" width="720" height="46" rx="8" fill="#1C2541" stroke="#5BC0BE" stroke-width="2"/>
+    <rect x="56" y="38" width="118" height="26" rx="5" fill="#0B132B"/>
+    <text x="115" y="56" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="14" fill="#5BC0BE">starrays</text>
+    <rect x="64" y="96" width="26" height="9" rx="3" fill="#3A506B"/>
+    <rect x="104" y="96" width="26" height="9" rx="3" fill="#5BC0BE"/>
+    <rect x="144" y="96" width="26" height="9" rx="3" fill="#3A506B"/>
+    <rect x="40" y="105" width="720" height="215" rx="12" fill="#1C2541" stroke="#5BC0BE" stroke-width="2"/>
+    <text x="68" y="182" font-family="sans-serif" font-weight="bold" font-size="28" fill="#FFFFFF">starrays // DARK</text>
+    <text x="68" y="212" font-family="monospace" font-size="14" fill="#5BC0BE">y = A · sin(kx - ωt) | LEGO &amp; Math</text>
+    <rect x="68" y="242" width="138" height="36" rx="6" fill="#5BC0BE"/>
+    <rect x="220" y="242" width="138" height="36" rx="6" fill="#3A506B"/>
+    <path d="M 40 364 C 180 326, 310 400, 440 364" fill="none" stroke="#5BC0BE" stroke-width="4" stroke-linecap="round"/>
+    <rect x="40" y="418" width="165" height="50" rx="8" fill="#1C2541" stroke="#5BC0BE"/>
+    <rect x="225" y="418" width="165" height="50" rx="8" fill="#3A506B"/>
+  </g>
+
+  <!-- Right Half: Light Mode (#EBE389 / #FFC900 / #FFE100 / #FF9B00) -->
+  <g clip-path="url(#rightHalf)">
+    <rect width="800" height="500" fill="#EBE389"/>
+    <rect width="800" height="500" fill="url(#gridLight)"/>
+    <rect x="40" y="28" width="720" height="46" rx="8" fill="#FFC900" stroke="#1F1600" stroke-width="2"/>
+    <rect x="626" y="38" width="118" height="26" rx="5" fill="#FF9B00"/>
+    <rect x="580" y="96" width="26" height="9" rx="3" fill="#FF9B00"/>
+    <rect x="620" y="96" width="26" height="9" rx="3" fill="#FFC900"/>
+    <rect x="660" y="96" width="26" height="9" rx="3" fill="#FF9B00"/>
+    <rect x="40" y="105" width="720" height="215" rx="12" fill="#FFF9D2" stroke="#FF9B00" stroke-width="2.5"/>
+    <circle cx="628" cy="212" r="66" fill="#FFC900" stroke="#1F1600" stroke-width="4"/>
+    <circle cx="628" cy="212" r="50" fill="#FFE100" stroke="#FF9B00" stroke-width="3"/>
+    <text x="628" y="220" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="24" fill="#1F1600">&sum; &pi; &int;</text>
+    <path d="M 415 364 C 540 326, 650 398, 760 364" fill="none" stroke="#FF9B00" stroke-width="4" stroke-linecap="round"/>
+    <rect x="415" y="418" width="160" height="50" rx="8" fill="#FFC900" stroke="#1F1600" stroke-width="1.5"/>
+    <rect x="595" y="418" width="165" height="50" rx="8" fill="#FF9B00" stroke="#1F1600" stroke-width="1.5"/>
+  </g>
+
+  <!-- Split Theme Divider Line -->
+  <line x1="415" y1="0" x2="415" y2="500" stroke="#FFFFFF" stroke-width="3"/>
+</svg>

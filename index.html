@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B132B" id="meta-theme-color">
+  <meta name="description" content="starrays — Modular LEGO & Mathematics Web Development Portfolio of Muhammad Alfin Alfian, Information Systems student at Universitas Sriwijaya.">
+
+  <!-- Open Graph & Social Preview Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="starrays">
+  <meta property="og:title" content="starrays | Muhammad Alfin Alfian — Web Dev &amp; Math Portfolio">
+  <meta property="og:description" content="Modular LEGO &amp; Mathematics Web Portfolio of Muhammad Alfin Alfian — Information Systems student at Universitas Sriwijaya (GPA 4.00).">
+  <meta property="og:image" content="assets/image/projects/portfolio-preview.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="starrays | Muhammad Alfin Alfian — Portfolio">
+  <meta name="twitter:description" content="Modular LEGO &amp; Mathematics Web Development Portfolio by Muhammad Alfin Alfian.">
+
+  <title>starrays | Muhammad Alfin Alfian &mdash; Portfolio</title>
+
+  <!-- Prevent Theme Flash Before First Paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("starrays-theme");
+        var theme = saved === "light" || saved === "dark" ? saved : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/image/icons/favicon.svg">
+
+  <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- True Top Anchor (Outside Sticky Header so Return-to-Origin Scrolls Smoothly to 0,0) -->
+  <div id="top" class="top-anchor" aria-hidden="true"></div>
+
+  <!-- Skip Link for Accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ==================== MODULAR LEGO NAVBAR (STARRAYS) ==================== -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary Navigation">
+      <a href="#top" class="nav-brand" aria-label="starrays home">
+        <span class="brand-stud" aria-hidden="true"></span>
+        <span class="brand-math" aria-hidden="true">&sum;</span>
+        <span class="brand-name">starrays</span>
+      </a>
+
+      <ul class="nav-menu" id="primary-menu">
+        <li><a href="#about" class="lego-nav-btn">&int; About</a></li>
+        <li><a href="#projects" class="lego-nav-btn">&Delta; Projects</a></li>
+        <li><a href="#experience" class="lego-nav-btn">&pi; Experience</a></li>
+        <li><a href="#skills" class="lego-nav-btn">&sum; Skills</a></li>
+        <li><a href="#contact" class="lego-nav-btn">&oplus; Contact</a></li>
+        <li class="nav-cta-item">
+          <a
+            href="assets/docs/CV_Muhammad%20Alfin%20Alfian_09031282530069_Sistem%20Informasi.pdf"
+            class="btn btn-primary lego-btn nav-cv-btn"
+            download
+          >
+            <img src="assets/image/icons/download.svg" alt="" class="btn-icon icon-adaptive-dark" width="16" height="16" aria-hidden="true">
+            <span>Download CV</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-right-controls">
+        <button
+          type="button"
+          class="theme-toggle-btn lego-btn"
+          id="theme-toggle-btn"
+          aria-label="Toggle Light or Dark mode"
+        >
+          <span class="theme-icon" id="theme-toggle-icon" aria-hidden="true">&#9728;</span>
+          <span class="theme-label" id="theme-toggle-label">Light</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-menu"
+        >
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="main-content">
+
+    <!-- ---------- HERO SECTION: STARRAYS LEGO & INTERACTIVE MATH WAVE LAB ---------- -->
+    <section class="hero lego-brick brick-panel" id="hero" aria-labelledby="hero-title">
+      <!-- Animated Mathematical Sine & Cosine Wave Background -->
+      <div class="hero-wave-layer" aria-hidden="true">
+        <svg class="hero-ocean-svg" viewBox="0 0 1200 210" preserveAspectRatio="none">
+          <path id="ocean-wave-primary" class="ocean-path ocean-path--primary" d=""></path>
+          <path id="ocean-wave-secondary" class="ocean-path ocean-path--secondary" d=""></path>
+          <path id="ocean-wave-tertiary" class="ocean-path ocean-path--tertiary" d=""></path>
+        </svg>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="role-badges" aria-label="Role Badges">
+            <span class="lego-badge badge-accent">Profile</span>
+          </div>
+
+          <p class="hero-eyebrow">starrays // [0, 0] ORIGIN_NODE &middot; e<sup>i&pi;</sup> + 1 = 0</p>
+
+          <h1 id="hero-title">Muhammad Alfin Alfian</h1>
+
+          <p class="hero-subtitle">
+            Information Systems student at Universitas Sriwijaya with a passion for <strong>Mathematics</strong>,
+            modular logic, and clean web engineering. Crafting responsive interfaces and structured digital solutions
+            with HTML, CSS, JavaScript, and MySQL.
+          </p>
+
+          <!-- Mathematical Axiom / Highlight Bricks (No Progress Bars) -->
+          <ul class="math-axioms-bar" aria-label="Key Academic and Mathematical Highlights">
+            <li class="axiom-chip">
+              <span class="axiom-sym">&int;</span>
+              <span>GPA = 4.00 / 4.00</span>
+            </li>
+            <li class="axiom-chip">
+              <span class="axiom-sym">&pi;</span>
+              <span>Top 200 Math &middot; KSR</span>
+            </li>
+            <li class="axiom-chip">
+              <span class="axiom-sym">&sum;</span>
+              <span>|S| = 14 Tech Bricks</span>
+            </li>
+          </ul>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary lego-btn">
+              <span>&Delta; View Projects</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/muhammad-alfin-alfian"
+              class="btn btn-secondary lego-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src="assets/image/icons/linkedin.svg" alt="" class="btn-icon icon-adaptive-light" width="17" height="17" aria-hidden="true">
+              <span>Open LinkedIn</span>
+            </a>
+          </div>
+
+          <ul class="hero-socials" aria-label="Social Links">
+            <li>
+              <a href="https://github.com/starrays" class="social-brick" target="_blank" rel="noopener noreferrer">
+                <img src="assets/image/icons/github.svg" alt="" class="social-icon icon-mono" width="17" height="17" aria-hidden="true">
+                <span>github/starrays</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:alfinputra080890@gmail.com" class="social-brick">
+                <img src="assets/image/icons/mail.svg" alt="" class="social-icon icon-mono" width="17" height="17" aria-hidden="true">
+                <span>Email</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="assets/docs/CV_Muhammad%20Alfin%20Alfian_09031282530069_Sistem%20Informasi.pdf"
+                class="social-brick"
+                download
+              >
+                <img src="assets/image/icons/download.svg" alt="" class="social-icon icon-mono" width="17" height="17" aria-hidden="true">
+                <span>CV (PDF)</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Submarine Porthole / Accent LEGO Frame -->
+        <aside class="hero-porthole-card lego-brick brick-highlight-frame" aria-label="Profile Porthole">
+          <div class="porthole-header">
+            <span class="porthole-label">f(r, &theta;) // PORTHOLE</span>
+            <span class="porthole-gpa">GPA 4.00</span>
+          </div>
+
+          <figure class="porthole-frame">
+            <div class="porthole-ring">
+              <img
+                src="assets/image/profile.jpeg"
+                alt="Portrait of Muhammad Alfin Alfian"
+                width="320"
+                height="320"
+              >
+            </div>
+          </figure>
+
+          <div class="porthole-coords">
+            <span class="coord-pin" aria-hidden="true">
+              <img src="assets/image/icons/compass.svg" alt="" width="14" height="14">
+            </span>
+            <span>(2.9761&deg; S, 104.7754&deg; E) &middot; PALEMBANG</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Interactive Mathematical Sine Wave Control Bar (Signature Feature) -->
+      <div class="math-wave-lab lego-inset" aria-label="Interactive Sine Wave Function Controls">
+        <div class="wave-lab-equation">
+          <span class="lab-badge">MATH LAB</span>
+          <code>y(x,t) = <strong id="wave-amp-val">22</strong> &middot; sin(<strong id="wave-freq-val">1.1</strong>x &minus; &omega;t)</code>
+        </div>
+
+        <div class="wave-lab-controls">
+          <label class="wave-slider-group" for="wave-amp-input">
+            <span>Amplitude (A)</span>
+            <input type="range" id="wave-amp-input" min="8" max="42" value="22" step="1">
+          </label>
+
+          <label class="wave-slider-group" for="wave-freq-input">
+            <span>Frequency (k)</span>
+            <input type="range" id="wave-freq-input" min="5" max="25" value="11" step="1">
+          </label>
+
+          <button type="button" class="wave-pause-btn" id="wave-toggle-btn" aria-pressed="false">
+            Pause &omega;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MATHEMATICAL SINE WAVE DIVIDER 1 ==================== -->
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 76" preserveAspectRatio="none">
+        <path class="wave-fill" d="M0,42 C220,74 420,10 640,42 C860,74 1040,14 1200,40 L1200,76 L0,76 Z" />
+        <path class="wave-stroke" d="M0,36 C220,8 420,68 640,36 C860,6 1040,64 1200,34" />
+      </svg>
+    </div>
+
+    <!-- ---------- 01 // ∫ ABOUT & EDUCATION ---------- -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <header class="section-header">
+        <p class="section-tag">01 // &int; ORIGIN &amp; AXIOMS</p>
+        <h2 id="about-title">About &amp; Academic Coordinates</h2>
+      </header>
+
+      <div class="about-grid">
+        <div class="about-bio lego-brick brick-panel">
+          <div class="brick-header-row">
+            <h3>Builder Profile</h3>
+            <span class="brick-tag">[1, 1]</span>
+          </div>
+          <p>
+            I am an Information Systems student at Universitas Sriwijaya (Faculty of Computer Science) with a deep
+            enthusiasm for <strong>mathematics</strong>, web development, data management, and UI/UX design. For me,
+            writing code feels just like constructing mathematical proofs and assembling modular LEGO blocks into
+            functional systems.
+          </p>
+          <p>
+            Alongside building front-end web applications, I actively coordinate teams and technology programs in
+            campus organizations, focusing on clean architecture, collaborative problem solving, and impactful digital
+            products.
+          </p>
+        </div>
+
+        <div class="about-education lego-brick brick-panel">
+          <div class="brick-header-row">
+            <h3>Education Milestones</h3>
+            <span class="brick-tag">[1, 2]</span>
+          </div>
+
+          <article class="edu-item lego-inset">
+            <div class="edu-item-layout">
+              <div class="inst-logo-box">
+                <img src="assets/image/icons/unsri.jpeg" alt="Logo Universitas Sriwijaya" width="44" height="44" loading="lazy">
+              </div>
+              <div class="edu-content">
+                <div class="edu-top">
+                  <h4>Universitas Sriwijaya</h4>
+                  <span class="edu-period">&Delta;t: 2025 &ndash; Present</span>
+                </div>
+                <p class="edu-meta">Bachelor of Information Systems</p>
+                <p class="edu-detail">GPA: 4.00 / 4.00</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="edu-item lego-inset">
+            <div class="edu-item-layout">
+              <div class="inst-logo-box">
+                <img src="assets/image/icons/SMAN3PLG.png" alt="Logo SMA Negeri 3 Palembang" width="44" height="44" loading="lazy">
+              </div>
+              <div class="edu-content">
+                <div class="edu-top">
+                  <h4>SMA Negeri 3 Palembang</h4>
+                  <span class="edu-period">&Delta;t: 2022 &ndash; 2025</span>
+                </div>
+                <p class="edu-meta">Senior High School (Informatics)</p>
+                <p class="edu-detail">Final GPA: 95.4 / 100 &middot; Excellent Distinction</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MATHEMATICAL SINE WAVE DIVIDER 2 ==================== -->
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 76" preserveAspectRatio="none">
+        <path class="wave-fill" d="M0,34 C260,6 520,70 780,34 C980,8 1100,56 1200,38 L1200,76 L0,76 Z" />
+        <path class="wave-stroke" d="M0,42 C260,70 520,10 780,42 C980,66 1100,18 1200,38" />
+      </svg>
+    </div>
+
+    <!-- ---------- 02 // Δ PROJECTS ---------- -->
+    <section class="projects-section" id="projects" aria-labelledby="projects-title">
+      <header class="section-header">
+        <p class="section-tag">02 // &Delta; MODULAR CONSTRUCTIONS</p>
+        <h2 id="projects-title">Featured Web Projects</h2>
+      </header>
+
+      <!-- Interactive LEGO Category Filter across Projects & Experience -->
+      <div class="construction-filter-bar" role="toolbar" aria-label="Filter Projects and Experience">
+        <button type="button" class="lego-filter-btn is-active" data-block-filter="all" aria-pressed="true">
+          <span class="filter-sym">[&forall;]</span> All Bricks
+        </button>
+        <button type="button" class="lego-filter-btn" data-block-filter="project" aria-pressed="false">
+          <span class="filter-sym">[P]</span> Web Projects
+        </button>
+        <button type="button" class="lego-filter-btn" data-block-filter="organization" aria-pressed="false">
+          <span class="filter-sym">[O]</span> Organization
+        </button>
+        <button type="button" class="lego-filter-btn" data-block-filter="award" aria-pressed="false">
+          <span class="filter-sym">[A]</span> Honors &amp; Certificates
+        </button>
+      </div>
+
+      <!-- Featured Web Projects Grid -->
+      <div class="projects-grid" id="projects-group">
+        <!-- Project 1: EasyGo -->
+        <article class="project-card lego-brick brick-panel reveal-on-scroll" data-block-category="project" data-coord-base="[2, 1]">
+          <div class="math-coord-tooltip" aria-hidden="true">[2, 1] | f(x, y)</div>
+
+          <div class="card-banner">
+            <span class="card-status">FEATURED PROJECT</span>
+            <span class="card-year">2026 &middot; [2,1]</span>
+          </div>
+
+          <figure class="project-thumbnail">
+            <img
+              src="assets/image/projects/easygo.jpeg"
+              alt="Screenshot of EasyGo Vehicle Rental Web Application"
+              loading="lazy"
+            >
+          </figure>
+
+          <div class="project-body">
+            <p class="project-role">Frontend &amp; JavaScript Developer</p>
+            <h3>EasyGo &ndash; Vehicle Rental Web Application</h3>
+            <p class="project-desc">
+              A responsive multi-page vehicle rental web interface featuring scroll-triggered reveal animations
+              (IntersectionObserver API) and a client-side booking &amp; tracking system with URL parameter
+              auto-selection, dynamic rental cost calculation, and persistent orders via <code>localStorage</code>.
+            </p>
+
+            <ul class="project-stack" aria-label="Technologies used">
+              <li>HTML5</li>
+              <li>CSS Variables</li>
+              <li>JavaScript</li>
+              <li>Bootstrap 5</li>
+              <li>localStorage</li>
+            </ul>
+
+            <div class="project-links">
+              <a href="https://starrays.github.io/EasyGo/" class="btn btn-primary lego-btn" target="_blank" rel="noopener noreferrer">
+                <img src="assets/image/icons/square-arrow-up-right-exit.svg" alt="" class="btn-icon icon-adaptive-dark" width="17" height="17" aria-hidden="true">
+                <span>Live Demo</span>
+              </a>
+              <a href="https://github.com/starrays/EasyGo" class="btn btn-secondary lego-btn" target="_blank" rel="noopener noreferrer">
+                <img src="assets/image/icons/github.svg" alt="" class="btn-icon icon-adaptive-light" width="17" height="17" aria-hidden="true">
+                <span>GitHub Repo</span>
+              </a>
+              <button type="button" class="btn btn-outline lego-btn" data-case-study="easygo">
+                <span>&Delta; Case Study</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: starrays Personal Portfolio -->
+        <article class="project-card lego-brick brick-panel reveal-on-scroll" data-block-category="project" data-coord-base="[2, 2]">
+          <div class="math-coord-tooltip" aria-hidden="true">[2, 2] | f(x, y)</div>
+
+          <div class="card-banner">
+            <span class="card-status">STARRAYS BUILD</span>
+            <span class="card-year">2026 &middot; [2,2]</span>
+          </div>
+
+          <figure class="project-thumbnail">
+            <img
+              src="assets/image/projects/portofolio.jpeg"
+              alt="Preview of starrays LEGO & Mathematics Portfolio Website"
+              loading="lazy"
+            >
+          </figure>
+
+          <div class="project-body">
+            <p class="project-role">Personal Web Project</p>
+            <h3>starrays &ndash; Portofolio Website</h3>
+            <p class="project-desc">
+              A semantic, accessible, and responsive developer portfolio built from scratch with vanilla HTML, CSS,
+              and JavaScript. Features dual Light/Dark LEGO themes, an interactive trigonometric wave lab, and
+              built-in certificate verification across mobile, tablet, and desktop.
+            </p>
+
+            <ul class="project-stack" aria-label="Technologies used">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>Light / Dark UI</li>
+              <li>GitHub Pages</li>
+            </ul>
+
+            <div class="project-links">
+              <a href="#top" class="btn btn-primary lego-btn">
+                <img src="assets/image/icons/square-arrow-up-right-exit.svg" alt="" class="btn-icon icon-adaptive-dark" width="17" height="17" aria-hidden="true">
+                <span>Live Demo</span>
+              </a>
+              <a href="https://github.com/starrays" class="btn btn-secondary lego-btn" target="_blank" rel="noopener noreferrer">
+                <img src="assets/image/icons/github.svg" alt="" class="btn-icon icon-adaptive-light" width="17" height="17" aria-hidden="true">
+                <span>GitHub Repo</span>
+              </a>
+              <button type="button" class="btn btn-outline lego-btn" data-case-study="starrays">
+                <span>&Delta; Case Study</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ---------- 03 // π EXPERIENCE & VERIFIED CERTIFICATES ---------- -->
+    <section class="experience-section" id="experience" aria-labelledby="experience-title">
+      <header class="section-header" id="experience-header">
+        <p class="section-tag">03 // &pi; LEADERSHIP &amp; VERIFIED PROOFS</p>
+        <h2 id="experience-title">Organization &amp; Competition Certificates</h2>
+      </header>
+
+      <div class="experience-cards-grid" id="org-group">
+        <!-- Org 1: HIMSI -->
+        <article class="exp-brick-card lego-brick brick-panel reveal-on-scroll" data-block-category="organization">
+          <div class="exp-card-top">
+            <div class="org-logo-box org-logo-box--himsi">
+              <img src="assets/image/icons/himsi.png" alt="Logo HIMSI Fasilkom Unsri" width="44" height="44" loading="lazy">
+            </div>
+            <div class="exp-meta-wrap">
+              <span class="quest-tag">HIMSI FASILKOM UNSRI</span>
+              <span class="timeline-date">Feb 2026 &ndash; Dec 2026</span>
+            </div>
+          </div>
+          <h3>Staff of Human Resource Development Division</h3>
+          <p class="timeline-desc">
+            Dedicated coordinator for 7 members of the Information Technology Development (PTI) division, conducting
+            monthly evaluations and fostering cross-divisional collaboration.
+          </p>
+        </article>
+
+        <!-- Org 2: EC Intel -->
+        <article class="exp-brick-card lego-brick brick-panel reveal-on-scroll" data-block-category="organization">
+          <div class="exp-card-top">
+            <div class="org-logo-box">
+              <img src="assets/image/icons/unsri.jpeg" alt="Logo Universitas Sriwijaya" width="44" height="44" loading="lazy">
+            </div>
+            <div class="exp-meta-wrap">
+              <span class="quest-tag">EC INTEL FASILKOM UNSRI</span>
+              <span class="timeline-date">June 2026</span>
+            </div>
+          </div>
+          <h3>Project Officer &ndash; Intel&rsquo;s Mini Course X Arrait Deep Dive</h3>
+          <p class="timeline-desc">
+            Led end-to-end planning and execution of a tech-oriented mini-course themed &ldquo;Decoding English,
+            Logic, and Code for Global Opportunities&rdquo;.
+          </p>
+        </article>
+
+        <!-- Org 3: SI FEST 2026 -->
+        <article class="exp-brick-card lego-brick brick-panel reveal-on-scroll" data-block-category="organization">
+          <div class="exp-card-top">
+            <div class="org-logo-box">
+              <img src="assets/image/icons/Logo%20FIX%20V2%20(1).svg" alt="Logo SI FEST 2026" width="44" height="44" loading="lazy" decoding="async">
+            </div>
+            <div class="exp-meta-wrap">
+              <span class="quest-tag">SI FEST 2026 &middot; HIMSI</span>
+              <span class="timeline-date">July 2026 &ndash; Oct 2026</span>
+            </div>
+          </div>
+          <h3>Organizer Committee of Sales &ndash; Marketing Division</h3>
+          <p class="timeline-desc">
+            Coordinated a 15-member core sales team and directed outreach across 4 schools, securing 100+
+            competition registrants and 200+ seminar participants.
+          </p>
+        </article>
+      </div>
+
+      <!-- Honors & Certificates LEGO Panel -->
+      <div class="awards-panel lego-brick brick-panel" id="awards-group" data-block-category="award">
+        <div class="brick-header-row">
+          <h3>&pi; Honors &amp; Official Certificates</h3>
+          <span class="brick-tag">|A| = 5 VERIFIED</span>
+        </div>
+
+        <ul class="awards-grid">
+          <li class="award-card lego-inset reveal-on-scroll" data-block-category="award">
+            <div class="award-card-top">
+              <span class="adv-badge">
+                <img src="assets/image/icons/trophy.svg" alt="" class="trophy-icon" width="14" height="14" aria-hidden="true">
+                <span>2ND PLACE</span>
+              </span>
+              <span class="cert-format-tag">PDF</span>
+            </div>
+            <div class="award-info">
+              <strong>2nd Place &ndash; National Essay Competition (The 10th NEMO)</strong>
+              <span>BEM FEM IPB University &middot; 2026</span>
+            </div>
+            <button
+              type="button"
+              class="cert-view-btn lego-btn btn-primary"
+              data-cert-src="assets/image/Juara%202%20IPB.pdf"
+              data-cert-type="pdf"
+              data-cert-title="2nd Place – National Essay Competition (The 10th NEMO)"
+              data-cert-issuer="BEM FEM IPB University · 2026"
+            >
+              <span>View Certificate</span>
+              <span aria-hidden="true">&nearr;</span>
+            </button>
+          </li>
+
+          <li class="award-card lego-inset reveal-on-scroll" data-block-category="award">
+            <div class="award-card-top">
+              <span class="adv-badge">
+                <img src="assets/image/icons/trophy.svg" alt="" class="trophy-icon" width="14" height="14" aria-hidden="true">
+                <span>3RD PLACE</span>
+              </span>
+              <span class="cert-format-tag">PNG</span>
+            </div>
+            <div class="award-info">
+              <strong>3rd Place &ndash; Scientific Paper Competition (KTI), SI FEST</strong>
+              <span>HIMSI Fasilkom Unsri &middot; 2026</span>
+            </div>
+            <button
+              type="button"
+              class="cert-view-btn lego-btn btn-primary"
+              data-cert-src="assets/image/sertif%20Winner%20KTI%203%20-%20Copy.png"
+              data-cert-type="image"
+              data-cert-title="3rd Place – Scientific Paper Competition (KTI), SI FEST"
+              data-cert-issuer="HIMSI Fasilkom Unsri · 2026"
+            >
+              <span>View Certificate</span>
+              <span aria-hidden="true">&nearr;</span>
+            </button>
+          </li>
+
+          <li class="award-card lego-inset reveal-on-scroll" data-block-category="award">
+            <div class="award-card-top">
+              <span class="adv-badge">
+                <img src="assets/image/icons/trophy.svg" alt="" class="trophy-icon" width="14" height="14" aria-hidden="true">
+                <span>3RD PLACE</span>
+              </span>
+              <span class="cert-format-tag">JPEG</span>
+            </div>
+            <div class="award-info">
+              <strong>3rd Place &ndash; National Local Culture Essay Competition</strong>
+              <span>UIN Raden Fatah Palembang &middot; 2026</span>
+            </div>
+            <button
+              type="button"
+              class="cert-view-btn lego-btn btn-primary"
+              data-cert-src="assets/image/Sertifikat%20Juara%20III%20Lomba%20Essay%20UIN%20Raden%20Fattah%20Palembang.jpeg"
+              data-cert-type="image"
+              data-cert-title="3rd Place – National Local Culture Essay Competition"
+              data-cert-issuer="UIN Raden Fatah Palembang · 2026"
+            >
+              <span>View Certificate</span>
+              <span aria-hidden="true">&nearr;</span>
+            </button>
+          </li>
+
+          <li class="award-card lego-inset reveal-on-scroll" data-block-category="award">
+            <div class="award-card-top">
+              <span class="adv-badge">
+                <img src="assets/image/icons/trophy.svg" alt="" class="trophy-icon" width="14" height="14" aria-hidden="true">
+                <span>FINALIST</span>
+              </span>
+              <span class="cert-format-tag">JPEG</span>
+            </div>
+            <div class="award-info">
+              <strong>Finalist &ndash; Generate AI Competition</strong>
+              <span>Universitas Multi Data Palembang (MDP) &middot; 2024</span>
+            </div>
+            <button
+              type="button"
+              class="cert-view-btn lego-btn btn-primary"
+              data-cert-src="assets/image/lomba%20generative%20AI.jpeg"
+              data-cert-type="image"
+              data-cert-title="Finalist – Generate AI Competition"
+              data-cert-issuer="Universitas Multi Data Palembang (MDP) · 2024"
+            >
+              <span>View Certificate</span>
+              <span aria-hidden="true">&nearr;</span>
+            </button>
+          </li>
+
+          <li class="award-card lego-inset reveal-on-scroll" data-block-category="award">
+            <div class="award-card-top">
+              <span class="adv-badge">
+                <img src="assets/image/icons/trophy.svg" alt="" class="trophy-icon" width="14" height="14" aria-hidden="true">
+                <span>TOP 200</span>
+              </span>
+              <span class="cert-format-tag">PDF</span>
+            </div>
+            <div class="award-info">
+              <strong>Top 200 National Finalist &ndash; Kompetisi Sains Ruangguru</strong>
+              <span>Mathematics &middot; Ruangguru &middot; 2024</span>
+            </div>
+            <button
+              type="button"
+              class="cert-view-btn lego-btn btn-primary"
+              data-cert-src="assets/image/MUHAMMAD%20ALFIN%20ALFIAN%20%20-%20SERTIFIKAT%20KSR%202024%20TOP%20200%20SMA%20Matematika%20-%20Copy.pdf"
+              data-cert-type="pdf"
+              data-cert-title="Top 200 National Finalist – Kompetisi Sains Ruangguru (Mathematics)"
+              data-cert-issuer="Mathematics · Ruangguru · 2024"
+            >
+              <span>View Certificate</span>
+              <span aria-hidden="true">&nearr;</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== MATHEMATICAL SINE WAVE DIVIDER 3 ==================== -->
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 76" preserveAspectRatio="none">
+        <path class="wave-fill" d="M0,40 C200,72 420,12 620,40 C820,68 1020,12 1200,38 L1200,76 L0,76 Z" />
+        <path class="wave-stroke" d="M0,34 C200,8 420,66 620,36 C820,8 1020,64 1200,36" />
+      </svg>
+    </div>
+
+    <!-- ---------- 04 // ∑ SKILLS (MODULAR LEGO BASEPLATE — NO PROGRESS BARS) ---------- -->
+    <section class="skills" id="skills" aria-labelledby="skills-title">
+      <header class="section-header">
+        <p class="section-tag">04 // &sum; TECH MATRIX &amp; BASEPLATE</p>
+        <h2 id="skills-title">Technical Skill Set &amp; Brick Badges</h2>
+      </header>
+
+      <div class="baseplate-panel lego-brick brick-panel">
+        <div class="baseplate-header">
+          <p class="baseplate-instruction">
+            Select a subset filter <code>S &sube; Skills</code> to inspect modular 2&times;1 LEGO skill bricks:
+          </p>
+          <span class="baseplate-status" id="skill-active-label">|S| = 14 (All Bricks)</span>
+        </div>
+
+        <!-- Interactive LEGO Skill Filter Bricks -->
+        <div class="lego-filter-bar" role="toolbar" aria-label="Skill Category Filter">
+          <button type="button" class="lego-filter-btn is-active" data-skill-filter="all" aria-pressed="true">
+            <span class="filter-sym">&forall;</span> All
+          </button>
+          <button type="button" class="lego-filter-btn" data-skill-filter="frontend" aria-pressed="false">
+            <span class="filter-sym">&isin;</span> Frontend
+          </button>
+          <button type="button" class="lego-filter-btn" data-skill-filter="backend" aria-pressed="false">
+            <span class="filter-sym">&isin;</span> Backend &amp; DB
+          </button>
+          <button type="button" class="lego-filter-btn" data-skill-filter="languages" aria-pressed="false">
+            <span class="filter-sym">&isin;</span> Languages
+          </button>
+          <button type="button" class="lego-filter-btn" data-skill-filter="tools" aria-pressed="false">
+            <span class="filter-sym">&isin;</span> Tools &amp; Modeling
+          </button>
+        </div>
+
+        <!-- LEGO Baseplate Grid of 2x1 Brick Badges (Zero Progress Bars) -->
+        <ul class="lego-baseplate-grid" aria-label="Technical Skills Baseplate">
+          <li class="skill-badge-brick brick-variant-a" data-category="frontend">
+            <span class="skill-icon-box">
+              <img src="assets/image/icons/html5.svg" alt="HTML5 logo" width="24" height="24" loading="lazy">
+            </span>
+            <div class="skill-badge-info">
+              <h3>HTML5</h3>
+              <span>Frontend</span>
+            </div>
+          </li>
+
+          <li class="skill-badge-brick brick-variant-b" data-category="frontend">
+            <span class="skill-icon-box">
+              <img src="assets/image/icons/css.svg" alt="CSS3 logo" width="24" height="24" loading="lazy">
+            </span>
+            <div class="skill-badge-info">
+              <h3>CSS3</h3>
+              <span>Frontend</span>
+            </div>
+          </li>
+
+          <li class="skill-badge-brick brick-variant-c" data-category="frontend">
+            <span class="skill-icon-box">
+              <img src="assets/image/icons/javascript.svg" alt="JavaScript logo" width="24" height="24" loading="lazy">
+            </span>
+            <div class="skill-badge-info">
+              <h3>JavaScript</h3>
+              <span>Frontend ES6+</span>
+            </div>
+          </li>
+
+          <li class="skill-badge-brick brick-variant-a" data-category="frontend">
+            <span class="skill-icon-box">
+              <img src="assets/image/icons/bootstrap.svg" alt="Bootstrap 5 logo" width="24" height="24" loading="lazy">
+            </span>
+            <div class="skill-badge-info">
+              <h3>Bootstrap 5</h3>
+              <span>UI Framework</span>
+            </div>
+          </li>
+
+          <li class="skill-badge-brick brick-variant-b" data-category="languages">
+            <span class="skill-icon-box">
+              <img src="assets/image/icons/python.svg" alt="Python logo" width="24" height="24" loading="lazy">
+            </span>
+            <div class="skill-badge-info">
+              <h3>Python</h3>
+              <span>Programming</span>
+            </div>
+          </li>
+
+          <li class="skill-badge-brick brick-variant-c" data-category="languages">
+            <span class="skill-icon-box">
+              <img src="assets/image/icons/java.svg" alt="Java logo" width="24" height="24" loading="lazy">
+            </span>
+            <div class="skill-badge-info">
+              <h3>Java</h3>
+              <span>OOP Language</span>
+            </div>
+          </li>
+
+          <li class="skill-badge-brick brick-variant-a" data-category="backend">
+            <span class="skill-icon-box">
+              <img src="assets/image/icons/php.svg" alt="PHP logo" width="24" height="24" loading="lazy">
+            </span>
+            <div class="skill-badge-info">
+              <h3>PHP</h3>
+              <span>Backend</span>
+            </div>
+          </li>
+
+          <li class="skill-badge-brick brick-variant-b" data-category="backend">
+            <span class="skill-icon-box">
+              <img src="assets/image/icons/mysql.svg" alt="MySQL logo" width="24" height="24" loading="lazy">
+            </span>
+            <div class="skill-badge-info">
+              <h3>MySQL</h3>
+              <span>Database</span>
+            </div>
+          </li>
+
+          <li class="skill-badge-brick brick-variant-c" data-category="languages">
+            <span class="skill-icon-box">
+              <img src="assets/image/icons/cplusplus.svg" alt="C++ logo" width="24" height="24" loading="lazy">
+            </span>
+            <div class="skill-badge-info">
+              <h3>C++</h3>
+              <span>Programming</span>
+            </div>
+          </li>
+
+          <li class="skill-badge-brick brick-variant-a" data-category="tools">
+            <span class="skill-icon-box">
+              <img src="assets/image/icons/git.svg" alt="Git logo" width="24" height="24" loading="lazy">
+            </span>
+            <div class="skill-badge-info">
+              <h3>Git &amp; GitHub</h3>
+              <span>Version Control</span>
+            </div>
+          </li>
+
+          <li class="skill-badge-brick brick-variant-b" data-category="tools">
+            <span class="skill-icon-box">
+              <img src="assets/image/icons/bizagi.svg" alt="Bizagi Modeler icon" width="24" height="24" loading="lazy">
+            </span>
+            <div class="skill-badge-info">
+              <h3>Bizagi</h3>
+              <span>BPMN Modeling</span>
+            </div>
+          </li>
+
+          <li class="skill-badge-brick brick-variant-c" data-category="tools">
+            <span class="skill-icon-box">
+              <img src="assets/image/icons/vscode-logo.png" alt="VS Code logo" width="24" height="24" loading="lazy">
+            </span>
+            <div class="skill-badge-info">
+              <h3>VS Code</h3>
+              <span>Code Editor</span>
+            </div>
+          </li>
+
+          <li class="skill-badge-brick brick-variant-a" data-category="tools">
+            <span class="skill-icon-box">
+              <img src="assets/image/icons/phpmyadmin.svg" alt="phpMyAdmin logo" width="24" height="24" loading="lazy">
+            </span>
+            <div class="skill-badge-info">
+              <h3>phpMyAdmin</h3>
+              <span>DB Management</span>
+            </div>
+          </li>
+
+          <li class="skill-badge-brick brick-variant-b" data-category="tools">
+            <span class="skill-icon-box">
+              <img src="assets/image/icons/canva.png" alt="Canva logo" width="24" height="24" loading="lazy">
+            </span>
+            <div class="skill-badge-info">
+              <h3>Canva UI/UX</h3>
+              <span>Design Tool</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== MATHEMATICAL SINE WAVE DIVIDER 4 ==================== -->
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 76" preserveAspectRatio="none">
+        <path class="wave-fill" d="M0,38 C240,10 460,68 700,36 C920,8 1080,60 1200,36 L1200,76 L0,76 Z" />
+        <path class="wave-stroke" d="M0,40 C240,68 460,12 700,40 C920,66 1080,14 1200,38" />
+      </svg>
+    </div>
+
+    <!-- ---------- 05 // ⊕ CONTACT ---------- -->
+    <section class="contact lego-brick brick-panel" id="contact" aria-labelledby="contact-title">
+      <header class="section-header">
+        <p class="section-tag">05 // &oplus; VECTOR &amp; SIGNAL</p>
+        <h2 id="contact-title">Let&rsquo;s Connect &amp; Collaborate</h2>
+      </header>
+
+      <p class="contact-intro">
+        Based in Palembang, Indonesia (2.9761&deg; S, 104.7754&deg; E) &mdash; open to collaborating on web
+        applications, mathematical &amp; tech initiatives, and campus software projects.
+      </p>
+
+      <ul class="contact-links">
+        <li class="lego-inset">
+          <div class="contact-card-head">
+            <span class="contact-icon-wrap">
+              <img src="assets/image/icons/mail.svg" alt="" width="18" height="18" aria-hidden="true">
+            </span>
+            <span>Email // [5, 1]</span>
+          </div>
+          <a href="mailto:alfinputra080890@gmail.com">alfinputra080890@gmail.com</a>
+          <button
+            type="button"
+            class="copy-email-btn"
+            id="copy-email-btn"
+            data-email="alfinputra080890@gmail.com"
+          >
+            Copy Email
+          </button>
+        </li>
+
+        <li class="lego-inset">
+          <div class="contact-card-head">
+            <span class="contact-icon-wrap">
+              <img src="assets/image/icons/github.svg" alt="" width="18" height="18" aria-hidden="true">
+            </span>
+            <span>GitHub // [5, 2]</span>
+          </div>
+          <a href="https://github.com/starrays" target="_blank" rel="noopener noreferrer">github.com/starrays</a>
+        </li>
+
+        <li class="lego-inset">
+          <div class="contact-card-head">
+            <span class="contact-icon-wrap">
+              <img src="assets/image/icons/linkedin.svg" alt="" width="18" height="18" aria-hidden="true">
+            </span>
+            <span>LinkedIn // [5, 3]</span>
+          </div>
+          <a href="https://www.linkedin.com/in/muhammad-alfin-alfian" target="_blank" rel="noopener noreferrer">linkedin.com/in/muhammad-alfin-alfian</a>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ==================== CASE STUDY MODAL (LEGO BRICK DIALOG) ==================== -->
+  <div class="modal-backdrop is-hidden" id="case-study-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card lego-brick brick-panel">
+      <div class="modal-header">
+        <span class="section-tag" id="modal-tag">&Delta; CASE STUDY</span>
+        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close case study modal">&times;</button>
+      </div>
+      <h3 id="modal-title">Project Architecture</h3>
+      <p class="modal-subtitle" id="modal-role"></p>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-links"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CERTIFICATE PREVIEW MODAL ==================== -->
+  <div class="modal-backdrop is-hidden" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="modal-card modal-card--wide lego-brick brick-panel">
+      <div class="modal-header">
+        <span class="section-tag">&pi; OFFICIAL CERTIFICATE</span>
+        <button type="button" class="modal-close-btn" id="cert-close-btn" aria-label="Close certificate preview">&times;</button>
+      </div>
+      <h3 id="cert-modal-title">Certificate Preview</h3>
+      <p class="modal-subtitle" id="cert-modal-issuer"></p>
+      <div class="cert-preview-stage lego-inset" id="cert-preview-stage"></div>
+      <div class="modal-footer">
+        <a href="#" class="btn btn-primary lego-btn" id="cert-open-tab" target="_blank" rel="noopener noreferrer">
+          <img src="assets/image/icons/square-arrow-up-right-exit.svg" alt="" class="btn-icon icon-adaptive-dark" width="16" height="16" aria-hidden="true">
+          <span>Open Full File</span>
+        </a>
+        <a href="#" class="btn btn-secondary lego-btn" id="cert-download-link" download>
+          <img src="assets/image/icons/download.svg" alt="" class="btn-icon icon-adaptive-light" width="16" height="16" aria-hidden="true">
+          <span>Download</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CLIPBOARD TOAST NOTIFICATION ==================== -->
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 <strong>starrays</strong> &middot; Muhammad Alfin Alfian. Built with LEGO Bricks &amp; &sum; Mathematics.</p>
+      <a href="#top" class="btn btn-primary lego-btn" id="return-origin-btn">Return to Origin (0,0) &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

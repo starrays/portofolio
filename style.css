@@ -1,0 +1,2093 @@
+/* ==========================================================================
+   STARRAYS — DUAL-THEME MODULAR LEGO & MATHEMATICS PORTFOLIO
+   Dark Palette  (https://colorhunt.co/palette/0b132b1c25413a506b5bc0be):
+     #0B132B | #1C2541 | #3A506B | #5BC0BE
+   Light Palette (https://colorhunt.co/palette/ff9b00ffe100ffc900ebe389):
+     #FF9B00 | #FFE100 | #FFC900 | #EBE389
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --bg-canvas: #0b132b;
+  --bg-panel: linear-gradient(168deg, #212c4d 0%, #1c2541 60%, #151d34 100%);
+  --bg-panel-solid: #1c2541;
+  --bg-navbar: rgba(28, 37, 65, 0.95);
+  --bg-inset: rgba(11, 19, 43, 0.78);
+  --bg-footer: #080e20;
+  --bg-baseplate: #091024;
+
+  --accent-primary: #5bc0be;
+  --accent-primary-hover: #73cfcd;
+  --accent-secondary: #3a506b;
+  --accent-secondary-hover: #496384;
+  --accent-highlight-frame: linear-gradient(165deg, #6fd0ce 0%, #5bc0be 100%);
+
+  --text-main: #f4f9fb;
+  --text-muted: rgba(244, 249, 251, 0.86);
+  --text-accent: #5bc0be;
+  --text-on-primary: #0b132b;
+  --text-on-secondary: #f4f9fb;
+  --text-on-frame: #0b132b;
+
+  --border-brick: rgba(91, 192, 190, 0.45);
+  --border-inset: rgba(91, 192, 190, 0.3);
+  --brick-rim: rgba(91, 192, 190, 0.42);
+  --bevel-shadow: #060b19;
+  --card-drop-shadow: rgba(4, 8, 20, 0.58);
+
+  --stud-color: #3a506b;
+  --stud-hover: #5bc0be;
+  --stud-glow: rgba(91, 192, 190, 0.82);
+  --baseplate-dot: rgba(91, 192, 190, 0.18);
+
+  --grid-major: rgba(91, 192, 190, 0.1);
+  --grid-minor: rgba(244, 249, 251, 0.04);
+  --glow-1: rgba(58, 80, 107, 0.38);
+  --glow-2: rgba(91, 192, 190, 0.14);
+
+  --wave-fill: rgba(58, 80, 107, 0.28);
+  --wave-stroke: #5bc0be;
+  --wave-secondary: #3a506b;
+  --wave-tertiary: rgba(244, 249, 251, 0.5);
+
+  --brick-var-a-bg: #161e36;
+  --brick-var-a-text: #f4f9fb;
+  --brick-var-b-bg: #3a506b;
+  --brick-var-b-text: #f4f9fb;
+  --brick-var-c-bg: #5bc0be;
+  --brick-var-c-text: #0b132b;
+
+  --nav-item-bg: #0b132b;
+  --nav-item-text: #f4f9fb;
+  --social-bg: rgba(11, 19, 43, 0.88);
+
+  --filter-on-primary: brightness(0);
+  --filter-on-secondary: brightness(0) invert(1);
+  --filter-social: brightness(0) invert(1);
+}
+
+[data-theme="light"] {
+  --bg-canvas: #ebe389;
+  --bg-panel: linear-gradient(168deg, #fffdf0 0%, #fff7c2 100%);
+  --bg-panel-solid: #fff8c9;
+  --bg-navbar: rgba(255, 201, 0, 0.96);
+  --bg-inset: rgba(235, 227, 137, 0.58);
+  --bg-footer: #ffc900;
+  --bg-baseplate: #ebe389;
+
+  --accent-primary: #ffc900;
+  --accent-primary-hover: #ffe100;
+  --accent-secondary: #ff9b00;
+  --accent-secondary-hover: #ffb133;
+  --accent-highlight-frame: linear-gradient(165deg, #ffe100 0%, #ffc900 100%);
+
+  --text-main: #1f1600;
+  --text-muted: #3d2c00;
+  --text-accent: #9c5600;
+  --text-on-primary: #1f1600;
+  --text-on-secondary: #1f1600;
+  --text-on-frame: #1f1600;
+
+  --border-brick: #d48000;
+  --border-inset: rgba(212, 128, 0, 0.45);
+  --brick-rim: rgba(255, 225, 0, 0.85);
+  --bevel-shadow: #b56800;
+  --card-drop-shadow: rgba(140, 82, 0, 0.22);
+
+  --stud-color: #ff9b00;
+  --stud-hover: #ffe100;
+  --stud-glow: rgba(255, 155, 0, 0.75);
+  --baseplate-dot: rgba(212, 128, 0, 0.26);
+
+  --grid-major: rgba(255, 155, 0, 0.22);
+  --grid-minor: rgba(31, 22, 0, 0.055);
+  --glow-1: rgba(255, 225, 0, 0.45);
+  --glow-2: rgba(255, 155, 0, 0.18);
+
+  --wave-fill: rgba(255, 155, 0, 0.22);
+  --wave-stroke: #ff9b00;
+  --wave-secondary: #d48000;
+  --wave-tertiary: rgba(31, 22, 0, 0.35);
+
+  --brick-var-a-bg: #ffc900;
+  --brick-var-a-text: #1f1600;
+  --brick-var-b-bg: #ff9b00;
+  --brick-var-b-text: #1f1600;
+  --brick-var-c-bg: #ffe100;
+  --brick-var-c-text: #1f1600;
+
+  --nav-item-bg: #fffbe0;
+  --nav-item-text: #1f1600;
+  --social-bg: #fffbe0;
+
+  --filter-on-primary: brightness(0);
+  --filter-on-secondary: brightness(0);
+  --filter-social: brightness(0);
+}
+
+/* ==================== GLOBAL BASE & TYPOGRAPHY ==================== */
+:root {
+  --font-heading: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --container-max: 1140px;
+  --radius-brick: 12px;
+  --radius-sm: 7px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.75rem;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--text-main);
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 15% 12%, var(--glow-1) 0%, transparent 45%),
+    radial-gradient(circle at 86% 28%, var(--glow-2) 0%, transparent 42%),
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    96px 96px,
+    96px 96px,
+    24px 24px,
+    24px 24px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.top-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.14rem 0.44rem;
+  background-color: var(--bg-inset);
+  color: var(--text-accent);
+  border: 1px solid var(--border-inset);
+  border-radius: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-secondary);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.75rem 1.1rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  background-color: var(--accent-primary);
+  color: var(--text-on-primary);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 5px 0 var(--bevel-shadow);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ==================== MODULAR LEGO BRICK SYSTEM ==================== */
+.lego-brick {
+  position: relative;
+  border-radius: var(--radius-brick);
+  border: 2px solid var(--border-brick);
+  box-shadow:
+    inset 0 3px 0 var(--brick-rim),
+    0 7px 0 var(--bevel-shadow),
+    0 14px 28px var(--card-drop-shadow);
+  margin-top: 10px;
+}
+
+.lego-brick::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  right: 20px;
+  height: 10px;
+  background-image: radial-gradient(
+    circle at 12px 6px,
+    var(--stud-color) 0,
+    var(--stud-color) 7px,
+    var(--bevel-shadow) 8px,
+    transparent 9px
+  );
+  background-size: 34px 10px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+  transition: filter 180ms ease, background-image 180ms ease;
+}
+
+.lego-brick:hover::before {
+  background-image: radial-gradient(
+    circle at 12px 6px,
+    var(--stud-hover) 0,
+    var(--stud-hover) 7px,
+    var(--bevel-shadow) 8px,
+    transparent 9px
+  );
+  filter: drop-shadow(0 0 6px var(--stud-glow));
+}
+
+.brick-panel {
+  background: var(--bg-panel);
+}
+
+.brick-highlight-frame {
+  background: var(--accent-highlight-frame);
+  color: var(--text-on-frame);
+  border-color: var(--border-brick);
+}
+
+.lego-inset {
+  background-color: var(--bg-inset);
+  border: 1.5px solid var(--border-inset);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+/* ==================== TACTILE LEGO BUTTONS ==================== */
+.btn,
+.lego-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  padding: 0.76rem 1.22rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-brick);
+  box-shadow: 0 6px 0 var(--bevel-shadow);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 100ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 100ms ease,
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.lego-btn::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 14px;
+  width: 34px;
+  height: 6px;
+  background-image: radial-gradient(circle at 6px 4px, var(--stud-hover) 4px, transparent 5px);
+  background-size: 18px 6px;
+  background-repeat: repeat-x;
+  opacity: 0.7;
+  pointer-events: none;
+  transition: opacity 150ms ease, filter 150ms ease;
+}
+
+.lego-btn:hover::before {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px var(--stud-glow));
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: var(--text-on-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 var(--bevel-shadow);
+}
+
+.btn-secondary {
+  background-color: var(--accent-secondary);
+  color: var(--text-on-secondary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--accent-secondary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 var(--bevel-shadow);
+}
+
+.btn-outline {
+  background-color: var(--nav-item-bg);
+  color: var(--text-main);
+  border-color: var(--border-brick);
+}
+
+.btn-outline:hover {
+  background-color: var(--accent-primary);
+  color: var(--text-on-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 var(--bevel-shadow);
+}
+
+.btn:active,
+.lego-btn:active,
+.lego-btn.is-pressed {
+  transform: translateY(4px) !important;
+  box-shadow: 0 2px 0 var(--bevel-shadow) !important;
+}
+
+.btn-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.icon-adaptive-dark {
+  filter: var(--filter-on-primary);
+}
+
+.icon-adaptive-light {
+  filter: var(--filter-on-secondary);
+}
+
+/* ==================== MODULAR LEGO NAVBAR (STARRAYS) ==================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  padding: 0.7rem 1.25rem;
+  background-color: var(--bg-navbar);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--border-brick);
+  box-shadow: 0 6px 0 var(--bevel-shadow);
+}
+
+.navbar {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  position: relative;
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.44rem 0.95rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.12rem;
+  letter-spacing: 0.02em;
+  color: var(--nav-item-text);
+  background-color: var(--nav-item-bg);
+  border: 2px solid var(--border-brick);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 0 var(--bevel-shadow);
+  transition: transform 100ms ease, box-shadow 100ms ease;
+  flex-shrink: 0;
+}
+
+.nav-brand:hover {
+  transform: translateY(-1px);
+}
+
+.nav-brand:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--bevel-shadow);
+}
+
+.brand-stud {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--accent-secondary);
+  box-shadow: 0 0 0 2px var(--accent-primary);
+}
+
+.brand-math {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--text-accent);
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.lego-nav-btn {
+  display: inline-block;
+  padding: 0.48rem 0.76rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--nav-item-text);
+  background-color: var(--nav-item-bg);
+  border: 1.5px solid var(--border-brick);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 0 var(--bevel-shadow);
+  white-space: nowrap;
+  transition: transform 90ms ease, background-color 120ms ease, color 120ms ease, box-shadow 90ms ease;
+}
+
+.lego-nav-btn:hover,
+.lego-nav-btn.is-active {
+  background-color: var(--accent-primary);
+  color: var(--text-on-primary);
+  transform: translateY(-2px);
+}
+
+.lego-nav-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--bevel-shadow);
+}
+
+.nav-cv-btn {
+  padding: 0.48rem 0.88rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  box-shadow: 0 4px 0 var(--bevel-shadow);
+}
+
+.nav-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.theme-toggle-btn {
+  padding: 0.46rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  background-color: var(--nav-item-bg);
+  color: var(--nav-item-text);
+  box-shadow: 0 4px 0 var(--bevel-shadow);
+  white-space: nowrap;
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--accent-primary);
+  color: var(--text-on-primary);
+  transform: translateY(-2px);
+}
+
+.theme-icon {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 0 9px;
+  background-color: var(--accent-primary);
+  border: 2px solid var(--border-brick);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 0 var(--bevel-shadow);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.nav-toggle:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--bevel-shadow);
+}
+
+.nav-toggle-bar {
+  display: block;
+  width: 100%;
+  height: 2.5px;
+  background-color: var(--text-on-primary);
+  border-radius: 2px;
+}
+
+/* ==================== MAIN & SECTION HEADERS ==================== */
+main {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 2.2rem 1.25rem 3rem;
+}
+
+section {
+  margin-bottom: 1.5rem;
+}
+
+.section-header {
+  margin-bottom: 1.5rem;
+}
+
+.section-tag {
+  display: inline-block;
+  padding: 0.36rem 0.85rem;
+  margin-bottom: 0.65rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  color: var(--text-on-primary);
+  background-color: var(--accent-primary);
+  border: 1.5px solid var(--border-brick);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 0 var(--bevel-shadow);
+}
+
+.section-header h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  line-height: 1.25;
+  color: var(--text-main);
+}
+
+/* ==================== MATHEMATICAL SINE WAVE DIVIDERS ==================== */
+.wave-divider {
+  width: 100%;
+  height: 54px;
+  margin: 2rem 0;
+  overflow: hidden;
+}
+
+.wave-divider svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wave-fill {
+  fill: var(--wave-fill);
+}
+
+.wave-stroke {
+  fill: none;
+  stroke: var(--wave-stroke);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* ==================== HERO SECTION & INTERACTIVE MATH LAB ==================== */
+.hero {
+  padding: clamp(1.5rem, 3.8vw, 2.65rem);
+  overflow: hidden;
+}
+
+.hero-wave-layer {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 185px;
+  pointer-events: none;
+  opacity: 0.48;
+  z-index: 0;
+}
+
+.hero-ocean-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ocean-path {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.ocean-path--primary {
+  stroke: var(--wave-stroke);
+}
+
+.ocean-path--secondary {
+  stroke: var(--wave-secondary);
+  stroke-dasharray: 8 6;
+}
+
+.ocean-path--tertiary {
+  stroke: var(--wave-tertiary);
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.32fr 0.82fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-content {
+  min-width: 0;
+}
+
+.role-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.lego-badge {
+  display: inline-block;
+  padding: 0.38rem 0.85rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.76rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-brick);
+  box-shadow: 0 4px 0 var(--bevel-shadow);
+}
+
+.badge-accent {
+  background-color: var(--accent-secondary);
+  color: var(--text-on-secondary);
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--text-accent);
+  margin-bottom: 0.45rem;
+}
+
+.hero h1 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.85rem, 4.2vw, 3rem);
+  line-height: 1.15;
+  color: var(--text-main);
+  margin-bottom: 0.95rem;
+}
+
+.hero-subtitle {
+  color: var(--text-muted);
+  max-width: 60ch;
+  margin-bottom: 1.25rem;
+}
+
+.hero-subtitle strong {
+  color: var(--text-accent);
+}
+
+.math-axioms-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.45rem;
+}
+
+.axiom-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.35rem 0.74rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-main);
+  background-color: var(--social-bg);
+  border: 1.5px solid var(--border-brick);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 3px 0 var(--bevel-shadow);
+}
+
+.axiom-sym {
+  color: var(--text-accent);
+  font-size: 0.9rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 1.35rem;
+}
+
+.hero-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.social-brick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.44rem 0.88rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.77rem;
+  color: var(--text-main);
+  background-color: var(--social-bg);
+  border: 1.5px solid var(--border-brick);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 0 var(--bevel-shadow);
+  transition: transform 100ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.social-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  object-fit: contain;
+  transition: filter 120ms ease;
+}
+
+.social-brick .icon-mono {
+  filter: var(--filter-social);
+}
+
+.social-brick:hover {
+  background-color: var(--accent-primary);
+  color: var(--text-on-primary);
+  transform: translateY(-2px);
+}
+
+.social-brick:hover .icon-mono {
+  filter: brightness(0);
+}
+
+.social-brick:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--bevel-shadow);
+}
+
+/* Submarine Porthole / Highlight LEGO Profile Frame */
+.hero-porthole-card {
+  padding: 1.15rem;
+  text-align: center;
+  min-width: 0;
+}
+
+.porthole-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.porthole-label {
+  color: var(--text-on-frame);
+}
+
+.porthole-gpa {
+  padding: 0.22rem 0.58rem;
+  background-color: var(--nav-item-bg);
+  color: var(--nav-item-text);
+  border: 1px solid var(--border-brick);
+  border-radius: 4px;
+}
+
+.porthole-frame {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.95rem;
+}
+
+.porthole-ring {
+  position: relative;
+  width: 220px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--accent-secondary);
+  border: 3px solid var(--bevel-shadow);
+  box-shadow:
+    inset 0 5px 12px rgba(0, 0, 0, 0.38),
+    0 6px 0 var(--bevel-shadow);
+}
+
+.porthole-ring img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  background-color: var(--bg-canvas);
+  border: 3px solid #ffffff;
+}
+
+.porthole-coords {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  max-width: 100%;
+  padding: 0.36rem 0.68rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--nav-item-text);
+  background-color: var(--nav-item-bg);
+  border: 1px solid var(--border-brick);
+  border-radius: var(--radius-sm);
+}
+
+.coord-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background-color: var(--accent-primary);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.coord-pin img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  filter: brightness(0);
+}
+
+/* Interactive Mathematical Wave Lab */
+.math-wave-lab {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.75rem;
+  padding: 0.85rem 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.wave-lab-equation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.lab-badge {
+  padding: 0.22rem 0.58rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  background-color: var(--accent-secondary);
+  color: var(--text-on-secondary);
+  border-radius: 4px;
+}
+
+.wave-lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.wave-slider-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.wave-slider-group input[type="range"] {
+  width: 88px;
+  accent-color: var(--accent-secondary);
+  cursor: pointer;
+}
+
+.wave-pause-btn {
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--text-on-primary);
+  background-color: var(--accent-primary);
+  border: 1.5px solid var(--border-brick);
+  border-radius: 5px;
+  box-shadow: 0 3px 0 var(--bevel-shadow);
+  cursor: pointer;
+}
+
+.wave-pause-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--bevel-shadow);
+}
+
+/* ==================== 01 // ABOUT & EDUCATION ==================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.about-bio,
+.about-education {
+  padding: 1.6rem;
+  min-width: 0;
+}
+
+.brick-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.brick-header-row h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.24rem;
+  color: var(--text-main);
+}
+
+.brick-tag {
+  padding: 0.22rem 0.58rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--text-accent);
+  background-color: var(--nav-item-bg);
+  border: 1px solid var(--border-brick);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.about-bio p {
+  color: var(--text-muted);
+}
+
+.about-bio strong {
+  color: var(--text-accent);
+}
+
+.about-bio p + p {
+  margin-top: 0.95rem;
+}
+
+.edu-item {
+  padding: 1rem 1.05rem;
+}
+
+.edu-item + .edu-item {
+  margin-top: 0.95rem;
+}
+
+.edu-item-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.inst-logo-box,
+.org-logo-box {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  padding: 4px;
+  background-color: #ffffff;
+  border: 2px solid var(--border-brick);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 3px 0 var(--bevel-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.org-logo-box--himsi {
+  background-color: #d3ecee;
+}
+
+[data-theme="light"] .org-logo-box--himsi {
+  background-color: #fff0b3;
+}
+
+.org-logo-box--himsi img {
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.65));
+}
+
+.inst-logo-box img,
+.org-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.edu-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.edu-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.25rem;
+}
+
+.edu-item h4 {
+  font-family: var(--font-heading);
+  font-size: 1.04rem;
+  color: var(--text-main);
+}
+
+.edu-period {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--text-accent);
+}
+
+.edu-meta {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.edu-detail {
+  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-accent);
+}
+
+/* ==================== INTERACTIVE LEGO FILTER BUTTONS ==================== */
+.lego-filter-bar,
+.construction-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.55rem;
+}
+
+.lego-filter-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 42px;
+  padding: 0.56rem 1rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--nav-item-text);
+  background-color: var(--nav-item-bg);
+  border: 1.5px solid var(--border-brick);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 5px 0 var(--bevel-shadow);
+  cursor: pointer;
+  transition: transform 90ms ease, background-color 120ms ease, color 120ms ease, box-shadow 90ms ease;
+}
+
+.filter-sym {
+  color: var(--text-accent);
+}
+
+.lego-filter-btn:hover {
+  background-color: var(--accent-secondary);
+  color: var(--text-on-secondary);
+  transform: translateY(-2px);
+}
+
+.lego-filter-btn:hover .filter-sym {
+  color: var(--text-on-secondary);
+}
+
+.lego-filter-btn.is-active {
+  background-color: var(--accent-primary);
+  color: var(--text-on-primary);
+  box-shadow: 0 5px 0 var(--bevel-shadow);
+}
+
+.lego-filter-btn.is-active .filter-sym {
+  color: var(--text-on-primary);
+}
+
+.lego-filter-btn:active,
+.lego-filter-btn.is-pressed {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--bevel-shadow);
+}
+
+/* ==================== 02 // PROJECTS & 03 // EXPERIENCE & CERTIFICATES ==================== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.65rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem;
+  min-width: 0;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.project-card:hover,
+.exp-brick-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 3px 0 var(--accent-primary),
+    0 11px 0 var(--bevel-shadow),
+    0 18px 34px var(--card-drop-shadow);
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.math-coord-tooltip {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 20;
+  padding: 0.25rem 0.58rem;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: var(--text-on-primary);
+  background-color: var(--accent-primary);
+  border: 1px solid var(--border-brick);
+  border-radius: 4px;
+  box-shadow: 0 3px 0 var(--bevel-shadow);
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.project-card:hover .math-coord-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.card-status {
+  padding: 0.24rem 0.62rem;
+  background-color: var(--accent-secondary);
+  color: var(--text-on-secondary);
+  border-radius: 4px;
+}
+
+.card-year {
+  padding: 0.24rem 0.62rem;
+  background-color: var(--nav-item-bg);
+  color: var(--text-accent);
+  border: 1px solid var(--border-brick);
+  border-radius: 4px;
+}
+
+.project-thumbnail {
+  padding: 0.45rem;
+  background-color: var(--bg-baseplate);
+  border: 1.5px solid var(--border-brick);
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.1rem;
+}
+
+.project-thumbnail img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 4px;
+  background-color: var(--bg-canvas);
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.project-role {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-accent);
+  margin-bottom: 0.38rem;
+}
+
+.project-body h3 {
+  font-family: var(--font-heading);
+  font-size: 1.22rem;
+  line-height: 1.35;
+  color: var(--text-main);
+  margin-bottom: 0.7rem;
+}
+
+.project-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1.15rem;
+}
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: auto;
+  margin-bottom: 1.25rem;
+}
+
+.project-stack li {
+  padding: 0.26rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background-color: var(--nav-item-bg);
+  color: var(--text-accent);
+  border: 1px solid var(--border-brick);
+  border-radius: 4px;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* Organizational Experience Brick Cards Grid */
+.experience-section {
+  margin-top: 2.5rem;
+}
+
+.experience-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+  margin-bottom: 1.75rem;
+}
+
+.exp-brick-card {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.exp-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.2rem;
+}
+
+.exp-meta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
+.quest-tag {
+  padding: 0.2rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  background-color: var(--accent-secondary);
+  color: var(--text-on-secondary);
+  border-radius: 4px;
+}
+
+.timeline-date {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-accent);
+}
+
+.exp-brick-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: var(--text-main);
+}
+
+.timeline-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Honors & Verified Certificates LEGO Panel */
+.awards-panel {
+  padding: 1.55rem;
+}
+
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.award-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.05rem;
+  min-width: 0;
+  transition: transform 130ms ease, border-color 130ms ease;
+}
+
+.award-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+}
+
+.award-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.adv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  padding: 0.26rem 0.58rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  background-color: var(--accent-primary);
+  color: var(--text-on-primary);
+  border: 1px solid var(--border-brick);
+  border-radius: 4px;
+  box-shadow: 0 2px 0 var(--bevel-shadow);
+}
+
+.trophy-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: brightness(0);
+}
+
+.cert-format-tag {
+  padding: 0.16rem 0.48rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--text-accent);
+  background-color: var(--nav-item-bg);
+  border: 1px solid var(--border-brick);
+  border-radius: 4px;
+}
+
+.award-info strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  line-height: 1.4;
+  color: var(--text-main);
+  margin-bottom: 0.2rem;
+}
+
+.award-info span {
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+.cert-view-btn {
+  align-self: flex-start;
+  padding: 0.46rem 0.9rem;
+  font-size: 0.78rem;
+  box-shadow: 0 4px 0 var(--bevel-shadow);
+}
+
+/* ==================== 04 // SKILLS (LEGO BASEPLATE — NO PROGRESS BARS) ==================== */
+.baseplate-panel {
+  padding: 1.65rem;
+}
+
+.baseplate-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.baseplate-instruction {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.baseplate-status {
+  padding: 0.32rem 0.72rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-accent);
+  background-color: var(--nav-item-bg);
+  border: 1px solid var(--border-brick);
+  border-radius: 4px;
+}
+
+.lego-baseplate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 1.2rem 1rem;
+  padding: 1.3rem;
+  background-color: var(--bg-baseplate);
+  background-image: radial-gradient(var(--baseplate-dot) 2.5px, transparent 2.5px);
+  background-size: 22px 22px;
+  border: 1.5px solid var(--border-brick);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.skill-badge-brick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.78rem;
+  padding: 0.85rem 0.92rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-brick);
+  box-shadow: 0 6px 0 var(--bevel-shadow);
+  min-width: 0;
+  cursor: default;
+  transition: transform 130ms ease, box-shadow 130ms ease, border-color 130ms ease;
+}
+
+.skill-badge-brick::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 16px;
+  width: 52px;
+  height: 8px;
+  background-image: radial-gradient(
+    circle at 9px 5px,
+    var(--stud-color) 0,
+    var(--stud-color) 5.5px,
+    transparent 6.5px
+  );
+  background-size: 26px 8px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+  transition: filter 150ms ease, background-image 150ms ease;
+}
+
+.skill-badge-brick:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 0 var(--bevel-shadow);
+}
+
+.skill-badge-brick:hover::before {
+  background-image: radial-gradient(
+    circle at 9px 5px,
+    var(--stud-hover) 0,
+    var(--stud-hover) 5.5px,
+    transparent 6.5px
+  );
+  filter: drop-shadow(0 0 6px var(--stud-glow));
+}
+
+.brick-variant-a {
+  background-color: var(--brick-var-a-bg);
+  color: var(--brick-var-a-text);
+}
+
+.brick-variant-b {
+  background-color: var(--brick-var-b-bg);
+  color: var(--brick-var-b-text);
+}
+
+.brick-variant-c {
+  background-color: var(--brick-var-c-bg);
+  color: var(--brick-var-c-text);
+}
+
+.skill-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 6px;
+  background-color: #ffffff;
+  border: 1.5px solid rgba(0, 0, 0, 0.16);
+  border-radius: 6px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+.skill-icon-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.skill-badge-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.skill-badge-info h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.96rem;
+  line-height: 1.25;
+}
+
+.skill-badge-info span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  opacity: 0.88;
+}
+
+/* ==================== 05 // CONTACT & COPY EMAIL ==================== */
+.contact {
+  padding: 2.1rem 1.5rem;
+  text-align: center;
+}
+
+.contact-intro {
+  max-width: 60ch;
+  margin: 0 auto 1.75rem;
+  color: var(--text-muted);
+}
+
+.contact-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.contact-links li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 1.2rem 0.95rem;
+  min-width: 0;
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+
+.contact-links li:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-primary);
+}
+
+.contact-card-head {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.contact-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  background-color: var(--accent-primary);
+  border: 1px solid var(--border-brick);
+  border-radius: 6px;
+  box-shadow: 0 2px 0 var(--bevel-shadow);
+  flex-shrink: 0;
+}
+
+.contact-icon-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0);
+}
+
+.contact-links span {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-accent);
+  text-transform: uppercase;
+}
+
+.contact-links a {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+  word-break: break-word;
+}
+
+.contact-links a:hover {
+  color: var(--text-accent);
+}
+
+.copy-email-btn {
+  margin-top: 0.2rem;
+  padding: 0.32rem 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-on-primary);
+  background-color: var(--accent-primary);
+  border: 1.5px solid var(--border-brick);
+  border-radius: 5px;
+  box-shadow: 0 3px 0 var(--bevel-shadow);
+  cursor: pointer;
+  transition: transform 90ms ease, background-color 120ms ease;
+}
+
+.copy-email-btn:hover {
+  background-color: var(--accent-primary-hover);
+}
+
+.copy-email-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--bevel-shadow);
+}
+
+/* ==================== CASE STUDY & CERTIFICATE PREVIEW MODALS ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  padding: 1rem;
+  background-color: rgba(6, 11, 25, 0.84);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+.modal-card--wide {
+  max-width: 860px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.modal-header .section-tag {
+  margin-bottom: 0;
+}
+
+.modal-close-btn {
+  width: 36px;
+  height: 36px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-on-secondary);
+  background-color: var(--accent-secondary);
+  border: 1.5px solid var(--border-brick);
+  border-radius: 6px;
+  box-shadow: 0 3px 0 var(--bevel-shadow);
+  cursor: pointer;
+}
+
+.modal-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.28rem;
+  color: var(--text-main);
+  margin-bottom: 0.25rem;
+}
+
+.modal-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-accent);
+  margin-bottom: 1rem;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 1.35rem;
+}
+
+.modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.cert-preview-stage {
+  width: 100%;
+  min-height: 280px;
+  padding: 0.65rem;
+  margin-bottom: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cert-preview-img {
+  max-width: 100%;
+  max-height: 62vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.cert-preview-pdf {
+  width: 100%;
+  height: 60vh;
+  min-height: 340px;
+  border: none;
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+
+.cert-pdf-note {
+  margin-top: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.copy-toast {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 600;
+  padding: 0.7rem 1.05rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-on-primary);
+  background-color: var(--accent-primary);
+  border: 2px solid var(--border-brick);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 6px 0 var(--bevel-shadow), 0 12px 24px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.copy-toast.is-shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==================== FOOTER ==================== */
+.site-footer {
+  background-color: var(--bg-footer);
+  border-top: 2px solid var(--border-brick);
+  padding: 1.75rem 1.25rem 2.5rem;
+}
+
+.footer-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.footer-inner strong {
+  color: var(--text-accent);
+}
+
+/* Scroll Reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 420ms ease, transform 420ms ease;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==================== RESPONSIVE BREAKPOINTS (LAPTOP / TABLET / HP) ==================== */
+
+@media (max-width: 1060px) {
+  .experience-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lego-baseplate-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: calc(100% + 0.85rem);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+    padding: 0.95rem;
+    background-color: var(--bg-panel-solid);
+    border: 2px solid var(--border-brick);
+    border-radius: var(--radius-brick);
+    box-shadow: 0 8px 0 var(--bevel-shadow), 0 18px 36px rgba(0, 0, 0, 0.45);
+    display: none;
+  }
+
+  .nav-menu.is-open {
+    display: flex;
+  }
+
+  .lego-nav-btn,
+  .nav-cv-btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    padding: 0.78rem;
+    font-size: 0.84rem;
+  }
+
+  .hero-grid,
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-porthole-card {
+    order: -1;
+    max-width: 310px;
+    width: 100%;
+    justify-self: center;
+  }
+
+  .projects-grid,
+  .awards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  main {
+    padding: 1.5rem 0.95rem 2.5rem;
+  }
+
+  .site-header {
+    padding: 0.65rem 0.95rem;
+  }
+
+  .hero,
+  .about-bio,
+  .about-education,
+  .project-card,
+  .exp-brick-card,
+  .awards-panel,
+  .baseplate-panel,
+  .contact {
+    padding: 1.25rem 1.05rem;
+  }
+
+  .porthole-ring {
+    width: min(200px, 66vw);
+  }
+
+  .math-wave-lab {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .wave-lab-controls {
+    justify-content: space-between;
+  }
+
+  .hero-actions .lego-btn,
+  .project-links .lego-btn {
+    flex: 1 1 140px;
+  }
+
+  .experience-cards-grid,
+  .contact-links {
+    grid-template-columns: 1fr;
+  }
+
+  .lego-baseplate-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0.95rem;
+    gap: 1.05rem 0.8rem;
+  }
+
+  .cert-preview-pdf {
+    height: 48vh;
+    min-height: 260px;
+  }
+
+  .wave-divider {
+    height: 42px;
+    margin: 1.5rem 0;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .copy-toast {
+    left: 1rem;
+    right: 1rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 440px) {
+  .lego-baseplate-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lego-filter-bar,
+  .construction-filter-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lego-filter-btn {
+    justify-content: center;
+    padding: 0.55rem 0.65rem;
+    font-size: 0.75rem;
+  }
+
+  .edu-item-layout {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .theme-label {
+    display: none;
+  }
+}
